@@ -18,6 +18,14 @@ head = f'''<title>{title}</title>
 if site: head += f'\n<link rel="canonical" href="{site}/"><meta property="og:url" content="{site}/"><meta property="og:image" content="{site}/share.png"><meta name="twitter:card" content="summary_large_image">'
 assert s.count('<title>Φθηνή Ώρα</title>') == 1
 s = s.replace('<title>Φθηνή Ώρα</title>', head)
-s = s.replace('<body>', '<body>\n<noscript><p style="padding:20px">Η σελίδα χρειάζεται JavaScript για να κάνει τους υπολογισμούς. This page needs JavaScript.</p></noscript>', 1)
+# Put the Greek example in the HTML itself, so it can be read without JavaScript (search engines, AI tools, link previews).
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    g = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']).new_page(viewport={'width': 1200, 'height': 630}, locale='el-GR')
+    g.set_content(s); g.wait_for_selector('#ans h2', state='attached')
+    body = g.evaluate("()=>{const b=document.body.cloneNode(true);b.querySelectorAll('script,.dl').forEach(e=>e.remove());b.querySelector('#old').textContent='';b.querySelector('#i-q').setAttribute('value','300');return b.innerHTML}")
+start, end = s.index('<body>') + 6, s.rindex('<script>')
+note = '<noscript><p style="padding:20px">Αυτό είναι ένα παράδειγμα. Για να βάλετε τα δικά σας στοιχεία χρειάζεται JavaScript. This is an example; entering your own details needs JavaScript.</p></noscript>'
+s = s[:start] + note + body + s[end:]
 pathlib.Path('public/index.html').write_text(s, encoding='utf8')
 pathlib.Path('public/robots.txt').write_text('User-agent: *\nAllow: /\n')
