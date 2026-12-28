@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Φθηνή Ώρα</title>
+<title>Ενεργειακό Πρόγραμμα</title>
 <meta name="claude:search" content="Electricity package finder for homes in Greece, in Greek and English. People enter a bill and, if they like, more bills, their home, night meter, payment habits and wishes. The page prices 47 fixed packages from 10 companies on 25 versions of their year, names the best company and package, says why, and explains how it works. A second tab finds the cheapest hours. Blue and orange page with bars. Also called an electricity comparison or switching calculator.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
 <style>
@@ -258,7 +258,7 @@ const B=[3,2.5,2.2,2,2,2.2,3,4,4,3.6,3.5,3.7,4,4.2,4,3.8,4,5,6.2,7,7.3,7,6,4.8],
 const RAE='<a href="https://www.energycost.gr" target="_blank" rel="noopener">energycost.gr</a>';
 
 const T={
-el:{h1:'Φθηνή Ώρα',ts:'Να αλλάξω;',th:'Φθηνές ώρες',lang:'English',old:'Οι τιμές εδώ είναι του Δεκεμβρίου 2026 και έχουν λήξει. Μην αποφασίσετε με αυτές.',
+el:{h1:'Ενεργειακό Πρόγραμμα',ts:'Να αλλάξω;',th:'Φθηνές ώρες',lang:'English',old:'Οι τιμές εδώ είναι του Δεκεμβρίου 2026 και έχουν λήξει. Μην αποφασίσετε με αυτές.',
 q1:'Να αλλάξω τιμολόγιο ρεύματος;',pub:'Ανεξάρτητο εργαλείο, χωρίς σχέση με καμία εταιρεία ρεύματος. Τιμές Δεκεμβρίου 2026, τελευταίος έλεγχος 28/12/2026. Επιβεβαιώστε τες με τον πάροχο πριν υπογράψετε.',puh:'Πηγές και τρόπος υπολογισμού',st1:'1. Το ρεύμα σας',ex:'Αυτό είναι παράδειγμα. Βάλτε τα δικά σας στοιχεία.',
 lt:'Τι τιμολόγιο έχετε;',gg:'Πράσινα (ειδικά)',gy:'Κίτρινα (κυμαινόμενα)',go:'Κάτι άλλο',oc:'Θα γράψω την τιμή από τον λογαριασμό',of:'Έχω σταθερό (μπλε)',
 lq:'kWh στον λογαριασμό',ln:'Ο λογαριασμός καλύπτει',per:n=>n===1?'1 μήνα':`${n} μήνες`,lp:'Τιμή (λεπτά/kWh)',lf:'Πάγιο (€/μήνα)',la:'Δεν γράφει τιμή; Βάλτε τη χρέωση ενέργειας (€)',le:'Λήξη σύμβασης',lx:'Τέλος αποχώρησης (€)',
@@ -290,7 +290,7 @@ fh:'Η πρόταση αλλάζει αν',f:{late:'δεν προλάβετε τ
 due:n=>(n===0?'Η τιμή ισχύει μόνο για ενεργοποίηση έως σήμερα.':n===1?'Η τιμή ισχύει για ενεργοποίηση έως αύριο.':`Η τιμή ισχύει για ενεργοποίηση έως 31 Δεκεμβρίου, σε ${n} ημέρες.`)+' Ρωτήστε αν προλαβαίνετε.',
 terms:'Όροι',be:x=>`Συμφέρει όσο η τιμή σας μένει κατά μέσο όρο πάνω από ${x}.`,exit:x=>`Έχει υπολογιστεί το τέλος αποχώρησης, ${x}.`,noexit:'Βάλτε το τέλος αποχώρησης και τη λήξη από τη σύμβασή σας, αλλιώς το ποσό βγαίνει πιο αισιόδοξο.',over:'Η σύμβασή σας έχει λήξει, οπότε δεν υπολογίζεται τέλος αποχώρησης.',kotN:'Ρωτήστε αν το πακέτο δέχεται ΚΟΤ. Η έκπτωση είναι ίδια σε κάθε πάροχο.',
 copy:'Αντιγραφή σύνοψης',copied:'Αντιγράφηκε',rem:'Υπενθύμιση έναν μήνα πριν τη λήξη',remT:'Λήγει το σταθερό ρεύμα: σύγκριση τιμών',dkb:'Δείτε το',dkS:x=>`γλιτώνετε ${x}`,
-sum:(q,a,n,b,u)=>`Φθηνή Ώρα: με ${q} kWh τον χρόνο${a?` πληρώνω ${a} ${u} για προμήθεια ρεύματος και`:''} με ${n} θα πλήρωνα ${b} ${u}. Τιμές Δεκεμβρίου 2026 με ΦΠΑ, χωρίς ρυθμιζόμενες χρεώσεις.`,
+sum:(q,a,n,b,u)=>`Ενεργειακό Πρόγραμμα: με ${q} kWh τον χρόνο${a?` πληρώνω ${a} ${u} για προμήθεια ρεύματος και`:''} με ${n} θα πλήρωνα ${b} ${u}. Τιμές Δεκεμβρίου 2026 με ΦΠΑ, χωρίς ρυθμιζόμενες χρεώσεις.`,
 mon:['Ιαν','Φεβ','Μαρ','Απρ','Μάι','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'],
 hh:n=>n===12?'Όλους τους μήνες του 2026 το σημερινό σταθερό θα ήταν φθηνότερο':n?`Σε ${n} από τους 12 μήνες του 2026 το σημερινό σταθερό θα ήταν φθηνότερο`:'Κανέναν μήνα του 2026 το σημερινό σταθερό δεν θα ήταν φθηνότερο',
 hl:n=>`Το πράσινο της ΔΕΗ σε λεπτά ανά kWh, με τη δική σας κατανάλωση κάθε μήνα. Στην μπλε γραμμή κοστίζει όσο το ${n}.`,
@@ -309,7 +309,7 @@ ah:'Πότε να ανάψετε τι',ap:'Επιλέξτε συσκευές κ�
 ch:(w,e)=>`Φθηνότερο εκείνη την ημέρα: ${w}, ${e}`,kl:'Κατανάλωση ημέρας',cn:x=>`Κόστος προμήθειας για αυτή την ημέρα, με τις συσκευές στις καλύτερες ώρες και το ανάλογο πάγιο. Για τον ΗΡΩΝΑ υποθέτουμε δωρεάν ώρες ${x}. Χωρίς ΦΠΑ και ρυθμιζόμενες χρεώσεις, που ισχύουν σε κάθε πάροχο.`,feeH:f=>f?`πάγιο ${f} τον μήνα`:'χωρίς πάγιο',orange:'πορτοκαλί, ωριαίο',blue:'μπλε, σταθερό για 12 μήνες',
 sh:'Πριν διαλέξετε ωριαίο',s1:'Το πορτοκαλί τιμολόγιο θέλει έξυπνο μετρητή. Μία ημέρα δεν αρκεί για απόφαση: η μέση χονδρική των τελευταίων 30 ημερών ήταν 248 €/MWh. Για να συμφέρει το δυναμικό της ΔΕΗ έναντι του σταθερού των 13,9 λεπτών, η κατανάλωσή σας πρέπει να πέφτει σε ώρες με μέση τιμή κάτω από περίπου 80 €/MWh, χωρίς να υπολογίζεται η διαφορά στο πάγιο.',
 s2:'Χονδρικές τιμές: Selectra, 26 Δεκεμβρίου 2026 και αρχές Δεκεμβρίου 2026. Τύποι χρέωσης και πάγια: Selectra, Δεκέμβριος 2026. Επιβεβαιώστε τα με τον πάροχο.',s3:'Δοκιμαστική έκδοση με αποθηκευμένες τιμές, όχι ζωντανές. Οι καταναλώσεις συσκευών και η κατανομή του υπόλοιπου σπιτιού είναι παραδοχές. Ο ΗΡΩΝ ανακοινώνει τις δωρεάν ώρες την προηγούμενη ημέρα.'},
-en:{h1:'Cheap Hour',ts:'Should I switch?',th:'Cheapest hours',lang:'Ελληνικά',old:'These are December 2026 prices and have expired. Don’t decide based on them.',
+en:{h1:'Energeiako Programma',ts:'Should I switch?',th:'Cheapest hours',lang:'Ελληνικά',old:'These are December 2026 prices and have expired. Don’t decide based on them.',
 q1:'Should I switch electricity tariff?',pub:'An independent tool, not connected to any electricity company. December 2026 prices, last checked 28/12/2026. Confirm them with the supplier before you sign.',puh:'Sources and method',st1:'1. Your electricity',ex:'This is an example. Enter your own details.',
 lt:'Which tariff are you on?',gg:'Green (special)',gy:'Yellow (variable)',go:'Something else',oc:'I’ll type the price from my bill',of:'I’m on a fixed (blue) contract',
 lq:'kWh on your bill',ln:'The bill covers',per:n=>n===1?'1 month':`${n} months`,lp:'Price (cents/kWh)',lf:'Monthly fee (€)',la:'No price shown? Enter the energy charge (€)',le:'Contract ends',lx:'Exit fee (€)',
@@ -341,7 +341,7 @@ fh:'The answer changes if',f:{late:'you miss 31 December',card:'you don’t want
 due:n=>(n===0?'This price is only for contracts activated by today.':n===1?'This price is for contracts activated by tomorrow.':`This price is for contracts activated by 31 December, ${n} days from now.`)+' Ask if you’d still make it.',
 terms:'Terms',be:x=>`It pays off as long as your price averages above ${x}.`,exit:x=>`Your exit fee of ${x} is included.`,noexit:'Enter the exit fee and end date from your contract, or the saving will look better than it is.',over:'Your contract has ended, so no exit fee is counted.',kotN:'Ask whether the package accepts the social tariff. The discount is the same with every supplier.',
 copy:'Copy summary',copied:'Copied',rem:'Remind me a month before it ends',remT:'Fixed electricity contract ending: compare prices',dkb:'See it',dkS:x=>`you save ${x}`,
-sum:(q,a,n,b,u)=>`Cheap Hour: at ${q} kWh a year${a?` I pay ${a} ${u} for electricity supply, and`:''} with ${n} I’d pay ${b} ${u}. December 2026 prices with VAT, without regulated charges.`,
+sum:(q,a,n,b,u)=>`Energeiako Programma: at ${q} kWh a year${a?` I pay ${a} ${u} for electricity supply, and`:''} with ${n} I’d pay ${b} ${u}. December 2026 prices with VAT, without regulated charges.`,
 mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 hh:n=>n===12?'In every month of 2026, today’s fixed price would have been cheaper':n?`In ${n} of 2026’s 12 months, today’s fixed price would have been cheaper`:'Today’s fixed price would not have been cheaper in any month of 2026',
 hl:n=>`DEI’s green tariff in cents per kWh, with your own use each month. At the blue line it costs the same as ${n}.`,

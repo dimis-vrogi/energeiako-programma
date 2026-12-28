@@ -2,7 +2,7 @@
 import re, pathlib
 s = pathlib.Path('src/index.html').read_text(encoding='utf8')
 desc = 'Βρείτε ποιο πακέτο ρεύματος συμφέρει το σπίτι σας. 47 σταθερά πακέτα από 10 εταιρείες, με δωρεάν ανεξάρτητο υπολογισμό.'
-title = 'Φθηνή Ώρα: ποιο πακέτο ρεύματος με συμφέρει;'
+title = 'Ενεργειακό Πρόγραμμα: ποιο πακέτο ρεύματος με συμφέρει;'
 UR = {'greek': 'U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF', 'latin': 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'}
 ff = ''.join(f"@font-face{{font-family:'{n}';font-style:normal;font-weight:1 1000;font-display:swap;src:url(fonts/{f}-{k}-wght-normal.woff2) format('woff2');unicode-range:{u}}}" for n, f in (('Sofia Sans', 'sofia-sans'), ('Sofia Sans Condensed', 'sofia-sans-condensed')) for k, u in UR.items())
 s, n = re.subn(r'<link rel="stylesheet" href="https://fonts[^>]*>', f'<style>{ff}</style>', s); assert n == 1
@@ -16,8 +16,8 @@ head = f'''<title>{title}</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:locale" content="el_GR"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'''
 if site: head += f'\n<link rel="canonical" href="{site}/"><meta property="og:url" content="{site}/"><meta property="og:image" content="{site}/share.png"><meta name="twitter:card" content="summary_large_image">'
-assert s.count('<title>Φθηνή Ώρα</title>') == 1
-s = s.replace('<title>Φθηνή Ώρα</title>', head)
+assert s.count('<title>Ενεργειακό Πρόγραμμα</title>') == 1
+s = s.replace('<title>Ενεργειακό Πρόγραμμα</title>', head)
 # Put the Greek example in the HTML itself, so it can be read without JavaScript (search engines, AI tools, link previews).
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:

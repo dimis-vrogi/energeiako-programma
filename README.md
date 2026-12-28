@@ -1,4 +1,4 @@
-# Φθηνή Ώρα
+# Ενεργειακό Πρόγραμμα
 
 Electricity tariff finder for homes in Greece. Static site, no server, no tracking.
 
